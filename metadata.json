@@ -1,0 +1,6 @@
+{
+  "name": "Symbiose · L'Atelier Officiel",
+  "description": "Découvrez Symbiose, votre passeport vers l'élégance chromatique. 100% privé, 100% hors ligne, disponible sur iOS et Android.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
