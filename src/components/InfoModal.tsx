@@ -23,30 +23,12 @@ const MODAL_CONTENT: Record<
     ],
     showContact: true,
   },
-  contact: {
-    eyebrow: 'Écrire à l’Atelier',
-    title: 'Contact',
-    paragraphs: [
-      "Une question sur Symbiose, le Studio Mix & Match ou le Cercle des Fondateurs ?",
-      'Notre adresse officielle est à votre écoute :',
-    ],
-    showContact: true,
-  },
   'download-ios': {
-    eyebrow: 'Disponible sur iOS et Android',
+    eyebrow: 'Disponible sur iOS',
     title: 'Symbiose sur App Store',
     paragraphs: [
       'Retrouvez Symbiose sur iOS pour découvrir votre profil unique, utiliser votre Studio Mix & Match et préserver la discrétion absolue de vos données hors ligne.',
-      "Le Cercle des Fondateurs propose une offre unique et à vie pour les 500 premiers membres à 29€.",
-    ],
-    showContact: true,
-  },
-  'download-android': {
-    eyebrow: 'Disponible sur iOS et Android',
-    title: 'Symbiose sur Google Play',
-    paragraphs: [
-      'Retrouvez Symbiose sur Android pour découvrir votre profil unique, utiliser votre Studio Mix & Match et préserver la discrétion absolue de vos données hors ligne.',
-      "Le Cercle des Fondateurs propose une offre unique et à vie pour les 500 premiers membres à 29€.",
+      'Symbiose Découverte : 6.99€/mois (essai 7 jours) · Symbiose Élite : 69.99€/an (essai 7 jours) · Symbiose Lifetime : 149.99€ (accès à vie).',
     ],
     showContact: true,
   },

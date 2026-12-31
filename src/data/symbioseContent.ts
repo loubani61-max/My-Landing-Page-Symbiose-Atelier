@@ -110,21 +110,41 @@ export const ATELIER_CARDS: AtelierCardData[] = [
     ],
     backFootNote: 'Navigation 100% privée',
   },
+];
+
+export interface SymbioseOffer {
+  id: string;
+  name: string;
+  price: string;
+  period: string;
+  detail: string;
+  tone: CardTone;
+}
+
+export const SYMBIOSE_OFFERS: SymbioseOffer[] = [
   {
-    id: 'fondateurs',
-    index: '04',
-    eyebrow: 'Le Cercle des Fondateurs',
-    title: "Rejoignez l'Excellence",
-    text: "Une offre unique et à vie pour les 500 premiers membres. Accédez à l'univers Symbiose pour seulement 29€.",
-    ctaLabel: 'Devenir Membre Fondateur',
+    id: 'decouverte',
+    name: 'Symbiose Découverte',
+    price: '6.99€',
+    period: '/mois',
+    detail: 'Essai 7 jours',
+    tone: 'terracotta',
+  },
+  {
+    id: 'elite',
+    name: 'Symbiose Élite',
+    price: '69.99€',
+    period: '/an',
+    detail: 'Essai 7 jours',
     tone: 'bronze',
-    backTitle: 'Accès unique et à vie',
-    backPoints: [
-      'Réservé aux 500 premiers membres du Cercle des Fondateurs.',
-      'Une offre unique et à vie au tarif de 29€.',
-      'Accès complet à l’univers Symbiose sur iOS et Android.',
-    ],
-    backFootNote: 'Offre unique · 29€',
+  },
+  {
+    id: 'lifetime',
+    name: 'Symbiose Lifetime',
+    price: '149.99€',
+    period: '',
+    detail: 'Accès à vie',
+    tone: 'navy',
   },
 ];
 
@@ -162,21 +182,21 @@ export const KEY_METRICS: MetricItem[] = [
     tone: 'navy',
   },
   {
-    id: 'founders',
-    target: 500,
-    suffix: '',
-    label: 'Membres Fondateurs',
-    sublabel: 'Premiers membres du cercle',
+    id: 'trial',
+    target: 7,
+    suffix: ' j',
+    label: 'Essai gratuit',
+    sublabel: 'Découverte & Élite',
     progressPercent: 100,
     gradient: 'linear-gradient(90deg, #8A5E3B 0%, #C67B5C 50%, #8A5E3B 100%)',
     tone: 'bronze',
   },
   {
-    id: 'offer',
-    target: 29,
-    suffix: '€',
-    label: 'Offre unique à vie',
-    sublabel: "Accès à l'univers Symbiose",
+    id: 'offers',
+    target: 3,
+    suffix: '',
+    label: 'Formules iOS',
+    sublabel: 'Découverte, Élite & Lifetime',
     progressPercent: 100,
     gradient: 'linear-gradient(90deg, #C67B5C 0%, #24384A 50%, #C67B5C 100%)',
     tone: 'terracotta',
@@ -232,14 +252,14 @@ export const QUIZ_FAQ_ITEMS: QuizFaqItem[] = [
   {
     id: 'q4',
     tone: 'bronze',
-    question: "Quelle est l'offre du Cercle des Fondateurs ?",
+    question: 'Quelles sont les offres proposées par Symbiose ?',
     choices: [
-      '29€ unique et à vie pour les 500 premiers membres',
-      'Un abonnement mensuel renouvelable',
+      'Découverte (6.99€/mois), Élite (69.99€/an) et Lifetime (149.99€)',
+      'Une formule unique sans essai',
     ],
     correctIndex: 0,
     answer:
-      "Le Cercle des Fondateurs propose une offre unique et à vie pour les 500 premiers membres, donnant accès à l'univers Symbiose pour seulement 29€.",
+      'Symbiose propose trois formules sur iOS : Symbiose Découverte à 6.99€/mois (essai 7 jours), Symbiose Élite à 69.99€/an (essai 7 jours) et Symbiose Lifetime à 149.99€ (accès à vie).',
   },
   {
     id: 'q5',
@@ -257,7 +277,5 @@ export const QUIZ_FAQ_ITEMS: QuizFaqItem[] = [
 
 export type ModalType =
   | 'mentions'
-  | 'contact'
   | 'download-ios'
-  | 'download-android'
   | null;

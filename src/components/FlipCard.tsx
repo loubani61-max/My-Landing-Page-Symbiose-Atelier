@@ -7,7 +7,6 @@ import { TactileButton, type ButtonVariant } from './TactileButton';
 interface FlipCardProps {
   card: AtelierCardData;
   isDark: boolean;
-  onActionNavigate?: () => void;
   onOpenPrivacy?: () => void;
 }
 
@@ -79,7 +78,6 @@ const TONE_STYLES: Record<
 export const FlipCard: React.FC<FlipCardProps> = ({
   card,
   isDark,
-  onActionNavigate,
   onOpenPrivacy,
 }) => {
   const [flipped, setFlipped] = useState(false);
@@ -226,16 +224,7 @@ export const FlipCard: React.FC<FlipCardProps> = ({
               {card.backFootNote}
             </span>
 
-            {card.id === 'fondateurs' && onActionNavigate ? (
-              <TactileButton
-                variant={tone.buttonVariant}
-                size="sm"
-                sound="wood"
-                onClick={onActionNavigate}
-              >
-                Accéder à l’App
-              </TactileButton>
-            ) : card.id === 'confidentialite' && onOpenPrivacy ? (
+            {card.id === 'confidentialite' && onOpenPrivacy ? (
               <a
                 href="/confidentialite"
                 onClick={(e) => {

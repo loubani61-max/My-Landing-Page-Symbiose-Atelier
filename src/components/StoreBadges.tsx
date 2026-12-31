@@ -2,7 +2,7 @@ import React from 'react';
 import { playTactileSound } from '../utils/sound';
 
 interface StoreBadgesProps {
-  onSelectStore: (store: 'ios' | 'android') => void;
+  onSelectStore: () => void;
 }
 
 export const StoreBadges: React.FC<StoreBadgesProps> = ({ onSelectStore }) => {
@@ -29,18 +29,18 @@ export const StoreBadges: React.FC<StoreBadgesProps> = ({ onSelectStore }) => {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
+    <div className="flex items-center justify-center">
       {/* Official-style App Store Badge (pure inline vector, zero external image) */}
       <button
         type="button"
         onClick={() => {
           playTactileSound('wood');
-          onSelectStore('ios');
+          onSelectStore();
         }}
         onMouseMove={handleMove}
         onMouseLeave={handleLeave}
         aria-label="Download on the App Store"
-        className="btn-tactile flex h-[58px] min-w-[208px] items-center justify-start gap-3 rounded-[13px] border border-white/15 bg-gradient-to-b from-[#2A2825] via-[#171614] to-[#0D0C0B] px-5 text-left text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_4px_0_#070706,0_14px_28px_-10px_rgba(31,29,26,0.45)] active:translate-y-[2px] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_1px_0_#070706,0_6px_14px_-6px_rgba(31,29,26,0.4)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#C67B5C] dark:border-white/25 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.26),0_4px_0_#000000,0_14px_28px_-10px_rgba(0,0,0,0.8)]"
+        className="btn-tactile flex h-[58px] min-w-[216px] items-center justify-center gap-3 rounded-[13px] border border-white/15 bg-gradient-to-b from-[#2A2825] via-[#171614] to-[#0D0C0B] px-6 text-left text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_4px_0_#070706,0_14px_28px_-10px_rgba(31,29,26,0.45)] active:translate-y-[2px] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_1px_0_#070706,0_6px_14px_-6px_rgba(31,29,26,0.4)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#C67B5C] dark:border-white/25 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.26),0_4px_0_#000000,0_14px_28px_-10px_rgba(0,0,0,0.8)]"
         style={
           {
             '--halo-color': 'rgba(198, 123, 92, 0.34)',
@@ -63,58 +63,6 @@ export const StoreBadges: React.FC<StoreBadgesProps> = ({ onSelectStore }) => {
           </span>
           <span className="mt-1 text-[19px] font-semibold tracking-[-0.02em] text-white">
             App Store
-          </span>
-        </div>
-      </button>
-
-      {/* Official-style Google Play Badge (pure inline vector, zero external image) */}
-      <button
-        type="button"
-        onClick={() => {
-          playTactileSound('wood');
-          onSelectStore('android');
-        }}
-        onMouseMove={handleMove}
-        onMouseLeave={handleLeave}
-        aria-label="Get it on Google Play"
-        className="btn-tactile flex h-[58px] min-w-[208px] items-center justify-start gap-3 rounded-[13px] border border-white/15 bg-gradient-to-b from-[#2A2825] via-[#171614] to-[#0D0C0B] px-5 text-left text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_4px_0_#070706,0_14px_28px_-10px_rgba(31,29,26,0.45)] active:translate-y-[2px] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_1px_0_#070706,0_6px_14px_-6px_rgba(31,29,26,0.4)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#C67B5C] dark:border-white/25 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.26),0_4px_0_#000000,0_14px_28px_-10px_rgba(0,0,0,0.8)]"
-        style={
-          {
-            '--halo-color': 'rgba(110, 143, 169, 0.36)',
-          } as React.CSSProperties
-        }
-      >
-        <svg
-          width="24"
-          height="26"
-          viewBox="0 0 24 26"
-          fill="none"
-          aria-hidden="true"
-          className="relative z-10 shrink-0"
-        >
-          <path
-            d="M1.2 1.1C.95 1.36.8 1.77.8 2.3v21.4c0 .53.15.94.4 1.2l.07.06 11.98-11.98v-.28L1.27 1.04 1.2 1.1z"
-            fill="#4997D0"
-          />
-          <path
-            d="M17.24 16.97l-3.99-3.99v-.28l3.99-3.99.09.05 4.73 2.69c1.35.77 1.35 2.02 0 2.79l-4.73 2.68-.09.05z"
-            fill="#F4C244"
-          />
-          <path
-            d="M17.33 16.92L13.25 12.84 1.2 24.9c.45.47 1.18.53 2.02.05l14.11-8.03z"
-            fill="#DC524B"
-          />
-          <path
-            d="M17.33 8.76L3.22.73C2.38.25 1.65.31 1.2.78l12.05 12.06 4.08-4.08z"
-            fill="#4BA670"
-          />
-        </svg>
-        <div className="relative z-10 flex flex-col leading-none">
-          <span className="text-[10px] font-normal uppercase tracking-[0.06em] text-white/85">
-            Get it on
-          </span>
-          <span className="mt-1 text-[19px] font-semibold tracking-[-0.02em] text-white">
-            Google Play
           </span>
         </div>
       </button>

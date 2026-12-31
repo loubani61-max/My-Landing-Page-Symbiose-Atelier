@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import {
   ATELIER_CARDS,
+  SYMBIOSE_OFFERS,
   type ModalType,
   type SectionId,
 } from './data/symbioseContent';
@@ -18,18 +19,26 @@ import { QuizFaq } from './components/QuizFaq';
 import { StoreBadges } from './components/StoreBadges';
 import { InfoModal } from './components/InfoModal';
 import { PrivacyPage } from './components/PrivacyPage';
+import { ContactPage } from './components/ContactPage';
 
 const THEME_KEY = 'symbiose-theme';
 const PRIVACY_PATH = '/confidentialite';
+const CONTACT_PATH = '/contact';
 
-function isPrivacyLocation(): boolean {
-  if (typeof window === 'undefined') return false;
-  const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
-  const hash = window.location.hash.replace(/\/+$/, '');
-  return (
-    pathname.toLowerCase() === PRIVACY_PATH ||
-    hash.toLowerCase() === `#${PRIVACY_PATH}`
-  );
+type ActiveRoute = 'home' | 'privacy' | 'contact';
+
+function getCurrentRoute(): ActiveRoute {
+  if (typeof window === 'undefined') return 'home';
+  const pathname = (window.location.pathname.replace(/\/+$/, '') || '/').toLowerCase();
+  const hash = window.location.hash.replace(/\/+$/, '').toLowerCase();
+
+  if (pathname === PRIVACY_PATH || hash === `#${PRIVACY_PATH}`) {
+    return 'privacy';
+  }
+  if (pathname === CONTACT_PATH || hash === `#${CONTACT_PATH}`) {
+    return 'contact';
+  }
+  return 'home';
 }
 
 export default function App() {
@@ -45,9 +54,10 @@ export default function App() {
   const [muted, setMuted] = useState<boolean>(() => isSoundMuted());
   const [activeSection, setActiveSection] = useState<SectionId>('atelier');
   const [modalType, setModalType] = useState<ModalType>(null);
-  const [isPrivacyRoute, setIsPrivacyRoute] = useState<boolean>(() =>
-    isPrivacyLocation(),
-  );
+  const [route, setRoute] = useState<ActiveRoute>(() => getCurrentRoute());
+  const isPrivacyRoute = route === 'privacy';
+  const isContactRoute = route === 'contact';
+  const isSubpage = route !== 'home';
 
   const heroOrbRef = useRef<HTMLDivElement | null>(null);
   const ambientTerracottaRef = useRef<HTMLDivElement | null>(null);
@@ -71,7 +81,7 @@ export default function App() {
   // Sync browser back/forward navigation & direct URL access
   useEffect(() => {
     const syncRoute = () => {
-      setIsPrivacyRoute(isPrivacyLocation());
+      setRoute(getCurrentRoute());
     };
     window.addEventListener('popstate', syncRoute);
     window.addEventListener('hashchange', syncRoute);
@@ -83,10 +93,15 @@ export default function App() {
 
   // Update document title per route
   useEffect(() => {
-    document.title = isPrivacyRoute
-      ? "Politique de confidentialité — Symbiose · L'Atelier Officiel"
-      : "Symbiose · L'Atelier Officiel";
-  }, [isPrivacyRoute]);
+    if (route === 'privacy') {
+      document.title =
+        "Politique de confidentialité — Symbiose · L'Atelier Officiel";
+    } else if (route === 'contact') {
+      document.title = 'Support — Symbiose Atelier';
+    } else {
+      document.title = "Symbiose · L'Atelier Officiel";
+    }
+  }, [route]);
 
   // Smooth compositor-only parallax on scroll
   useEffect(() => {
@@ -122,11 +137,11 @@ export default function App() {
       window.removeEventListener('scroll', onScroll);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, [isPrivacyRoute]);
+  }, [isSubpage]);
 
   // Scroll-triggered fade & slide reveals
   useEffect(() => {
-    if (isPrivacyRoute) return;
+    if (isSubpage) return;
     const elements = Array.from(document.querySelectorAll('.reveal-item'));
     if (elements.length === 0) return;
 
@@ -153,11 +168,11 @@ export default function App() {
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [isPrivacyRoute]);
+  }, [isSubpage]);
 
   // Active section observer for glass navbar highlight color
   useEffect(() => {
-    if (isPrivacyRoute) return;
+    if (isSubpage) return;
     const sectionIds: SectionId[] = [
       'atelier',
       'principes',
@@ -184,7 +199,7 @@ export default function App() {
 
     sections.forEach((sec) => observer.observe(sec));
     return () => observer.disconnect();
-  }, [isPrivacyRoute]);
+  }, [isSubpage]);
 
   const handleToggleTheme = () => {
     setIsDark((prev) => !prev);
@@ -201,10 +216,19 @@ export default function App() {
   };
 
   const openPrivacyPage = () => {
-    if (!isPrivacyLocation()) {
+    if (getCurrentRoute() !== 'privacy') {
       window.history.pushState({}, '', PRIVACY_PATH);
     }
-    setIsPrivacyRoute(true);
+    setRoute('privacy');
+    setModalType(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openContactPage = () => {
+    if (getCurrentRoute() !== 'contact') {
+      window.history.pushState({}, '', CONTACT_PATH);
+    }
+    setRoute('contact');
     setModalType(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -222,9 +246,9 @@ export default function App() {
       }
     };
 
-    if (isPrivacyRoute) {
+    if (isSubpage) {
       window.history.pushState({}, '', '/');
-      setIsPrivacyRoute(false);
+      setRoute('home');
       window.setTimeout(performScroll, 60);
       return;
     }
@@ -261,6 +285,7 @@ export default function App() {
       <Navbar
         activeSection={activeSection}
         isPrivacyRoute={isPrivacyRoute}
+        isContactRoute={isContactRoute}
         isDark={isDark}
         onToggleTheme={handleToggleTheme}
         isMuted={muted}
@@ -272,6 +297,8 @@ export default function App() {
       <main className="relative z-10 pt-24 sm:pt-28 lg:pt-32">
         {isPrivacyRoute ? (
           <PrivacyPage onBackHome={() => scrollToSection('accueil')} />
+        ) : isContactRoute ? (
+          <ContactPage onBackHome={() => scrollToSection('accueil')} />
         ) : (
           <>
         {/* Hero Section (zero-latency visibility, immediately balanced) */}
@@ -358,14 +385,14 @@ export default function App() {
           </div>
         </section>
 
-        {/* Section 1: The 4 Atelier 3D Flip Cards */}
+        {/* Section 1: The 3 Atelier 3D Flip Cards */}
         <section
           id="atelier"
           className="scroll-mt-24 mx-auto max-w-[1220px] px-5 py-16 sm:px-8 sm:py-22 lg:px-10"
         >
           <div className="reveal-item mx-auto max-w-[660px] text-center">
             <p className="text-[12px] font-medium tracking-[0.14em] text-[#C67B5C] dark:text-[#D58C6E]">
-              Quatre piliers tactiles
+              Trois piliers tactiles
             </p>
             <h2
               className="font-editorial mt-3 text-[clamp(2rem,3.6vw,3.15rem)] leading-[1.12] font-medium text-[var(--text-primary)]"
@@ -379,7 +406,7 @@ export default function App() {
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 lg:gap-8">
+          <div className="mt-12 grid grid-cols-1 gap-7 lg:grid-cols-3 lg:gap-8">
             {ATELIER_CARDS.map((card, index) => (
               <div
                 key={card.id}
@@ -389,11 +416,6 @@ export default function App() {
                 <FlipCard
                   card={card}
                   isDark={isDark}
-                  onActionNavigate={
-                    card.id === 'fondateurs'
-                      ? () => scrollToSection('telecharger')
-                      : undefined
-                  }
                   onOpenPrivacy={
                     card.id === 'confidentialite' ? openPrivacyPage : undefined
                   }
@@ -457,7 +479,7 @@ export default function App() {
           className="scroll-mt-24 mx-auto max-w-[1220px] px-5 pt-16 pb-24 sm:px-8 sm:pt-20 sm:pb-28 lg:px-10"
         >
           <div
-            className="reveal-item mx-auto max-w-[820px] rounded-[32px] border border-[var(--border-hairline)] px-6 py-14 text-center sm:px-12 sm:py-16"
+            className="reveal-item mx-auto max-w-[960px] rounded-[32px] border border-[var(--border-hairline)] px-6 py-14 text-center sm:px-10 sm:py-16"
             style={{
               background: isDark
                 ? 'linear-gradient(160deg, #24201B 0%, #1C1A17 55%, #1A2128 100%)'
@@ -475,7 +497,7 @@ export default function App() {
             </div>
 
             <p className="text-[12px] font-medium tracking-[0.12em] text-[#A45D41] dark:text-[#D58C6E]">
-              Disponible sur iOS et Android
+              Disponible sur iOS
             </p>
 
             <h2
@@ -485,19 +507,72 @@ export default function App() {
               Emportez l’Atelier avec vous
             </h2>
 
-            <p className="mx-auto mt-4 max-w-[48ch] text-[14px] leading-[1.75] font-light text-[var(--text-secondary)] sm:text-[15px]">
-              Une offre unique et à vie pour les 500 premiers membres du Cercle
-              des Fondateurs — 29€.
-            </p>
+            {/* Les trois offres officielles Symbiose */}
+            <div className="mx-auto mt-10 grid max-w-[820px] grid-cols-1 gap-5 md:grid-cols-3">
+              {SYMBIOSE_OFFERS.map((offer) => {
+                const isBronze = offer.tone === 'bronze';
+                const isNavy = offer.tone === 'navy';
+                const cardBg = isDark
+                  ? isNavy
+                    ? 'linear-gradient(155deg, #1B232B 0%, #1F1D19 100%)'
+                    : isBronze
+                      ? 'linear-gradient(155deg, #272018 0%, #1F1D19 100%)'
+                      : 'linear-gradient(155deg, #27201C 0%, #1F1D19 100%)'
+                  : isNavy
+                    ? 'linear-gradient(155deg, #E2E7EB 0%, #F1EFE9 100%)'
+                    : isBronze
+                      ? 'linear-gradient(155deg, #EDE4D7 0%, #F4F1EA 100%)'
+                      : 'linear-gradient(155deg, #EEE4DC 0%, #F4F1EA 100%)';
+
+                const accentColor = isDark
+                  ? isNavy
+                    ? '#9CB8CE'
+                    : isBronze
+                      ? '#D8AE82'
+                      : '#E2A184'
+                  : isNavy
+                    ? '#24384A'
+                    : isBronze
+                      ? '#734D2E'
+                      : '#A45D41';
+
+                return (
+                  <div
+                    key={offer.id}
+                    className="flex flex-col justify-between rounded-[22px] border border-[var(--border-hairline)] px-6 py-7 text-center transition-transform duration-300 hover:-translate-y-0.5"
+                    style={{
+                      background: cardBg,
+                      boxShadow: 'var(--shadow-card)',
+                    }}
+                  >
+                    <div>
+                      <h3 className="font-editorial text-[24px] leading-[1.2] font-medium text-[var(--text-primary)]">
+                        {offer.name}
+                      </h3>
+                      <div className="mt-4 flex items-baseline justify-center gap-0.5 tabular-nums">
+                        <span className="font-editorial text-[40px] leading-none font-medium text-[var(--text-primary)]">
+                          {offer.price}
+                        </span>
+                        {offer.period && (
+                          <span className="text-[13px] font-light text-[var(--text-secondary)]">
+                            {offer.period}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <p
+                      className="mt-4 border-t border-[var(--border-hairline)] pt-3.5 text-[12px] font-medium tracking-[0.04em]"
+                      style={{ color: accentColor }}
+                    >
+                      {offer.detail}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
 
             <div className="mt-10">
-              <StoreBadges
-                onSelectStore={(store) =>
-                  setModalType(
-                    store === 'ios' ? 'download-ios' : 'download-android',
-                  )
-                }
-              />
+              <StoreBadges onSelectStore={() => setModalType('download-ios')} />
             </div>
           </div>
         </section>
@@ -565,16 +640,27 @@ export default function App() {
             >
               Confidentialité
             </a>
-            <button
-              type="button"
-              onClick={() => {
+            <a
+              href="/contact"
+              onClick={(e) => {
+                if (
+                  e.metaKey ||
+                  e.ctrlKey ||
+                  e.shiftKey ||
+                  e.altKey ||
+                  e.button !== 0
+                ) {
+                  return;
+                }
+                e.preventDefault();
                 playTactileSound('wood');
-                setModalType('contact');
+                openContactPage();
               }}
-              className="cursor-pointer transition-colors hover:text-[var(--text-primary)] hover:underline underline-offset-4"
+              aria-current={isContactRoute ? 'page' : undefined}
+              className={`cursor-pointer transition-colors hover:text-[var(--text-primary)] hover:underline underline-offset-4 ${isContactRoute ? 'font-medium text-[#C67B5C] dark:text-[#D58C6E]' : ''}`}
             >
               Contact
-            </button>
+            </a>
           </div>
 
           <a

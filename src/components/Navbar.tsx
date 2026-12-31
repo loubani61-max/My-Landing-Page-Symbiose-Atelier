@@ -7,6 +7,7 @@ import { TactileButton } from './TactileButton';
 interface NavbarProps {
   activeSection: SectionId;
   isPrivacyRoute: boolean;
+  isContactRoute?: boolean;
   isDark: boolean;
   onToggleTheme: () => void;
   isMuted: boolean;
@@ -18,6 +19,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({
   activeSection,
   isPrivacyRoute,
+  isContactRoute = false,
   isDark,
   onToggleTheme,
   isMuted,
@@ -33,9 +35,13 @@ export const Navbar: React.FC<NavbarProps> = ({
     ? isDark
       ? '#8FA890'
       : '#4B5B4D'
-    : isDark
-      ? activeNav.accentDark
-      : activeNav.accentLight;
+    : isContactRoute
+      ? isDark
+        ? '#D58C6E'
+        : '#C67B5C'
+      : isDark
+        ? activeNav.accentDark
+        : activeNav.accentLight;
 
   const handleLinkClick = (id: SectionId) => {
     playTactileSound('wood');
@@ -81,7 +87,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="hidden items-center gap-3 xl:flex 2xl:gap-5"
           >
             {NAV_ITEMS.map((item) => {
-              const isActive = !isPrivacyRoute && activeSection === item.id;
+              const isActive =
+                !isPrivacyRoute && !isContactRoute && activeSection === item.id;
               const itemColor = isDark ? item.accentDark : item.accentLight;
               return (
                 <button
@@ -226,7 +233,8 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)]/95 px-5 py-4 backdrop-blur-xl xl:hidden">
           <nav className="flex flex-col gap-1" aria-label="Navigation mobile">
             {NAV_ITEMS.map((item) => {
-              const isActive = !isPrivacyRoute && activeSection === item.id;
+              const isActive =
+                !isPrivacyRoute && !isContactRoute && activeSection === item.id;
               const itemColor = isDark ? item.accentDark : item.accentLight;
               return (
                 <button
