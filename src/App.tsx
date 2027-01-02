@@ -352,34 +352,25 @@ export default function App() {
               </div>
             </div>
 
-            {/* Sculptural App Icon Pedestal echoing the tactile S emblem */}
+            {/* Transparent floating S monogram with slow organic motion & scroll parallax */}
             <div className="flex items-center justify-center">
               <div
                 ref={heroOrbRef}
-                className="relative flex aspect-square w-full max-w-[300px] items-center justify-center rounded-[42px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-7 sm:max-w-[340px] sm:rounded-[48px] sm:p-9"
-                style={{
-                  boxShadow: isDark
-                    ? '0 34px 72px -24px rgba(0,0,0,0.78), inset 0 1px 0 rgba(255,255,255,0.12)'
-                    : '0 32px 68px -28px rgba(31,29,26,0.28), inset 0 1px 0 rgba(255,255,255,0.78)',
-                  willChange: 'transform',
-                }}
+                className="relative flex w-full max-w-[330px] flex-col items-center justify-center sm:max-w-[390px] lg:max-w-[430px]"
+                style={{ willChange: 'transform' }}
               >
-                {/* Inner soft mineral porcelain squircle housing the intertwined S */}
-                <div
-                  className="flex h-full w-full items-center justify-center overflow-hidden rounded-[30px] bg-white p-6 sm:rounded-[34px] sm:p-7"
-                  style={{
-                    boxShadow: isDark
-                      ? '0 18px 40px -14px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.9)'
-                      : '0 20px 44px -18px rgba(31,29,26,0.20), 0 2px 8px rgba(31,29,26,0.06), inset 0 1px 0 rgba(255,255,255,1)',
-                  }}
-                >
+                <div className="aspect-square w-full">
                   <img
                     src="/assets/aistudio/Ic_ne_App_Store_ultime_081f22eb.png"
                     alt="Monogramme Symbiose en ruban Terracotta et Bleu Nuit"
                     referrerPolicy="no-referrer"
-                    className="h-full w-full object-contain transition-transform duration-700 ease-out hover:scale-[1.03]"
+                    className="logo-float-hero h-full w-full select-none object-contain transition-transform duration-700 ease-out"
                   />
                 </div>
+                <div
+                  aria-hidden="true"
+                  className="logo-shadow-hero -mt-4 h-7 w-[58%] rounded-full sm:-mt-5 sm:h-8"
+                />
               </div>
             </div>
           </div>
@@ -487,12 +478,18 @@ export default function App() {
               boxShadow: 'var(--shadow-card)',
             }}
           >
-            <div className="mx-auto mb-7 flex h-16 w-16 items-center justify-center overflow-hidden rounded-[18px] border border-black/10 bg-white p-2 shadow-md">
-              <img
-                src="/assets/aistudio/Ic_ne_App_Store_ultime_081f22eb.png"
-                alt="Icône officielle Symbiose"
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-contain"
+            <div className="mx-auto mb-6 flex w-24 flex-col items-center justify-center">
+              <div className="h-24 w-24">
+                <img
+                  src="/assets/aistudio/Ic_ne_App_Store_ultime_081f22eb.png"
+                  alt="Icône officielle Symbiose"
+                  referrerPolicy="no-referrer"
+                  className="logo-float-sm h-full w-full select-none object-contain"
+                />
+              </div>
+              <div
+                aria-hidden="true"
+                className="logo-shadow-sm -mt-1.5 h-3 w-14 rounded-full"
               />
             </div>
 

@@ -94,12 +94,12 @@ export const InfoModal: React.FC<InfoModalProps> = ({ modalType, onClose }) => {
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[14px] border border-black/8 bg-white p-1.5 shadow-sm">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center">
               <img
                 src="/assets/aistudio/Ic_ne_App_Store_ultime_081f22eb.png"
                 alt="Symbiose"
                 referrerPolicy="no-referrer"
-                className="h-full w-full object-contain"
+                className="logo-float-sm h-full w-full select-none object-contain"
               />
             </div>
             <div>

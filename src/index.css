@@ -439,6 +439,116 @@
   animation: modalSettle 280ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Slow, silky floating motion for the transparent S monogram */
+@keyframes symbioseFloat {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0px) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate3d(4px, -11px, 0px) rotate(1.1deg) scale(1.014);
+  }
+  50% {
+    transform: translate3d(-2px, -16px, 0px) rotate(-0.8deg) scale(1.022);
+  }
+  75% {
+    transform: translate3d(-5px, -6px, 0px) rotate(-1.2deg) scale(1.008);
+  }
+}
+
+.logo-float-hero {
+  animation: symbioseFloat 9.5s ease-in-out infinite;
+  filter:
+    drop-shadow(0 28px 34px rgba(31, 29, 26, 0.22))
+    drop-shadow(0 8px 14px rgba(31, 29, 26, 0.12));
+  will-change: transform;
+}
+
+.dark .logo-float-hero {
+  filter:
+    drop-shadow(0 28px 42px rgba(0, 0, 0, 0.72))
+    drop-shadow(0 0 28px rgba(213, 140, 110, 0.18));
+}
+
+.logo-float-sm {
+  animation: symbioseFloat 8s ease-in-out infinite;
+  animation-delay: -2.2s;
+  filter: drop-shadow(0 12px 18px rgba(31, 29, 26, 0.18));
+  will-change: transform;
+}
+
+.dark .logo-float-sm {
+  filter:
+    drop-shadow(0 12px 22px rgba(0, 0, 0, 0.65))
+    drop-shadow(0 0 14px rgba(213, 140, 110, 0.16));
+}
+
+/* Soft grounded elliptical shadow synchronized with the floating S */
+@keyframes symbioseShadow {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0px) scaleX(1) scaleY(1);
+    opacity: 0.72;
+  }
+  25% {
+    transform: translate3d(3px, 0px, 0px) scaleX(0.90) scaleY(0.92);
+    opacity: 0.56;
+  }
+  50% {
+    transform: translate3d(-2px, 0px, 0px) scaleX(0.82) scaleY(0.86);
+    opacity: 0.44;
+  }
+  75% {
+    transform: translate3d(-4px, 0px, 0px) scaleX(0.93) scaleY(0.94);
+    opacity: 0.60;
+  }
+}
+
+.logo-shadow-hero {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(31, 29, 26, 0.24) 0%,
+    rgba(31, 29, 26, 0.10) 48%,
+    transparent 74%
+  );
+  filter: blur(8px);
+  animation: symbioseShadow 9.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.dark .logo-shadow-hero {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.68) 0%,
+    rgba(213, 140, 110, 0.10) 46%,
+    transparent 74%
+  );
+  filter: blur(10px);
+}
+
+.logo-shadow-sm {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(31, 29, 26, 0.22) 0%,
+    rgba(31, 29, 26, 0.08) 50%,
+    transparent 76%
+  );
+  filter: blur(4px);
+  animation: symbioseShadow 8s ease-in-out infinite;
+  animation-delay: -2.2s;
+  will-change: transform, opacity;
+}
+
+.dark .logo-shadow-sm {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.62) 0%,
+    rgba(213, 140, 110, 0.08) 48%,
+    transparent 76%
+  );
+  filter: blur(5px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -454,7 +564,11 @@
   .theme-toggle-thumb {
     transition-duration: 0.01ms !important;
   }
-  .progress-sheen {
+  .progress-sheen,
+  .logo-float-hero,
+  .logo-float-sm,
+  .logo-shadow-hero,
+  .logo-shadow-sm {
     animation: none !important;
   }
 }
